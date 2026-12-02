@@ -1,0 +1,13 @@
+name: revisión
+on: [push, pull_request]
+jobs:
+  secretos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar llaves en el código
+        run: |
+          if grep -rInE "(sk-[a-zA-Z0-9]{20,}|sb_secret_[A-Za-z0-9_-]{20,}|eyJhbGciOi[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+|ghp_[A-Za-z0-9]{30,})" --exclude-dir=node_modules --exclude-dir=.git .; then
+            echo "Hay algo que parece una llave. Quítalo antes de subir."
+            exit 1
+          fi
